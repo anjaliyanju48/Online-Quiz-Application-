@@ -1,0 +1,6 @@
+{
+  "name": "Online Quiz Application",
+  "description": "A modern, responsive Online Quiz Application covering Java Programming, Data Structures, and General Knowledge with timed exams, automated scoring, admin CRUD management, and complete Java backend source code demonstrating Threads, Timers, Enums, and Wrapper Classes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

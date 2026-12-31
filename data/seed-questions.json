@@ -1,0 +1,514 @@
+{
+  "categories": [
+    {
+      "id": "JAVA_PROGRAMMING",
+      "code": "JAVA",
+      "name": "Java Programming",
+      "description": "Core Java, OOP principles, Threads, Timer & TimerTask, Enums, Wrapper Classes, and exception handling.",
+      "durationMinutes": 10,
+      "iconKey": "coffee",
+      "isDefault": true
+    },
+    {
+      "id": "DATA_STRUCTURES",
+      "code": "DSA",
+      "name": "Data Structures",
+      "description": "Arrays, linked lists, stacks, queues, trees, hash tables, graphs, and time complexity analysis.",
+      "durationMinutes": 10,
+      "iconKey": "network",
+      "isDefault": true
+    },
+    {
+      "id": "GENERAL_KNOWLEDGE",
+      "code": "GK",
+      "name": "General Knowledge",
+      "description": "Computing history, science milestones, world geography, technology standards, and everyday trivia.",
+      "durationMinutes": 10,
+      "iconKey": "globe",
+      "isDefault": true
+    }
+  ],
+  "questions": [
+    {
+      "id": 101,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which method must be overridden when creating a thread by implementing the Runnable interface?",
+      "options": [
+        "start()",
+        "run()",
+        "execute()",
+        "init()"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "The Runnable interface declares a single abstract method run(). Passing the Runnable instance to a Thread and calling start() invokes run() on a new call stack."
+    },
+    {
+      "id": 102,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "What happens if you call thread.run() directly instead of thread.start() in Java?",
+      "options": [
+        "It creates a daemon thread automatically",
+        "It throws IllegalThreadStateException",
+        "It executes synchronously on the current thread",
+        "It starts two parallel worker threads"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Calling run() directly behaves like a normal method call on the current thread without allocating a new OS/JVM thread. Only start() launches concurrent execution."
+    },
+    {
+      "id": 103,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which Java package contains the Timer and TimerTask classes used for scheduling countdown tasks?",
+      "options": [
+        "java.time",
+        "java.util",
+        "java.lang",
+        "java.nio"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "java.util.Timer and java.util.TimerTask belong to the java.util package and execute scheduled tasks on a background timer thread."
+    },
+    {
+      "id": 104,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "What is the output of this Java snippet demonstrating Wrapper Class caching?",
+      "codeSnippet": "Integer a = 127;\nInteger b = 127;\nInteger c = 128;\nInteger d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "options": [
+        "true true",
+        "true false",
+        "false true",
+        "false false"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "HARD",
+      "questionType": "CODE_OUTPUT",
+      "marks": 1,
+      "explanation": "Integer.valueOf() caches instances in the range -128 to 127. So a and b reference the same object (true), while c and d are distinct Integer objects (false). Always use .equals() for value comparison."
+    },
+    {
+      "id": 105,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which statement about Java Enums is TRUE?",
+      "options": [
+        "An enum can extend another abstract class",
+        "Enum constructors can be declared public",
+        "Every enum implicitly extends java.lang.Enum",
+        "Enums cannot contain methods or fields"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Every enum in Java implicitly extends java.lang.Enum, so it cannot extend another class (though it can implement interfaces). Enum constructors are private by default."
+    },
+    {
+      "id": 106,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which Wrapper Class method safely parses a String like \"85.5\" into a primitive double?",
+      "options": [
+        "Double.parseDouble(\"85.5\")",
+        "Double.toDouble(\"85.5\")",
+        "Double.extract(\"85.5\")",
+        "Double.cast(\"85.5\")"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Double.parseDouble(String) converts a numeric string to a primitive double, whereas Double.valueOf(String) returns a Double wrapper object."
+    },
+    {
+      "id": 107,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "How does java.util.TimerTask stop a repeating countdown schedule once the timer reaches zero?",
+      "options": [
+        "Calling timer.cancel() or task.cancel()",
+        "Calling Thread.destroy()",
+        "Setting the delay parameter to -1",
+        "Throwing a NullPointerException inside run()"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Calling cancel() on the Timer terminates its background thread and discards all scheduled tasks. Cancelling the TimerTask stops only that specific task."
+    },
+    {
+      "id": 108,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "What is the return type of Boolean.parseBoolean(\"TRUE\")?",
+      "options": [
+        "String",
+        "Integer",
+        "Primitive boolean (true)",
+        "Character"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "EASY",
+      "questionType": "CODE_OUTPUT",
+      "marks": 1,
+      "explanation": "Boolean.parseBoolean() is case-insensitive for \"true\" and returns the primitive boolean value true."
+    },
+    {
+      "id": 109,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which keyword ensures that only one thread at a time can execute a critical section updating a shared quiz score?",
+      "options": [
+        "volatile",
+        "synchronized",
+        "transient",
+        "static"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "The synchronized keyword acquires an intrinsic lock (monitor) so multiple threads cannot interleave reads and writes inside the guarded block or method."
+    },
+    {
+      "id": 110,
+      "categoryId": "JAVA_PROGRAMMING",
+      "questionText": "Which static method on a Java Enum returns an array of all its declared constants in order?",
+      "options": [
+        "list()",
+        "constants()",
+        "values()",
+        "entries()"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "The Java compiler automatically generates values() on every enum type, returning an array of its constants in declaration order."
+    },
+    {
+      "id": 301,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "Which data structure operates strictly on the Last-In, First-Out (LIFO) principle?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Binary Heap",
+        "Hash Table"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "A Stack inserts (push) and removes (pop) elements from the same end (the top), following LIFO order."
+    },
+    {
+      "id": 302,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Each comparison halves the remaining search interval, giving logarithmic worst-case time complexity O(log n)."
+    },
+    {
+      "id": 303,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "Which traversal of a Binary Search Tree (BST) visits all node keys in ascending sorted order?",
+      "options": [
+        "Preorder",
+        "Inorder",
+        "Postorder",
+        "Level-order"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Inorder traversal processes Left subtree, Root, then Right subtree, producing keys in non-decreasing sorted order for any valid BST."
+    },
+    {
+      "id": 304,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "Which data structure is primarily used to implement Breadth-First Search (BFS) on a graph?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Trie",
+        "Disjoint Set"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "BFS explores vertices level by level using a First-In, First-Out (FIFO) Queue."
+    },
+    {
+      "id": 305,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "What is the average-case time complexity for lookup in a well-sized Hash Table?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "MEDIUM",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "A good hash function combined with a low load factor distributes keys uniformly, yielding constant O(1) average lookup time."
+    },
+    {
+      "id": 306,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "In a singly linked list with a tail pointer, inserting a new node at the HEAD takes:",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "EASY",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Inserting at the head only updates the new node's next pointer and reassigns head, requiring constant O(1) time."
+    },
+    {
+      "id": 307,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "Which sorting algorithm guarantees O(n log n) time complexity in the worst case and is stable?",
+      "options": [
+        "Quick Sort",
+        "Selection Sort",
+        "Merge Sort",
+        "Bubble Sort"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "Merge Sort always divides the array evenly and merges in linear time, ensuring O(n log n) worst-case performance while preserving relative order of equal keys."
+    },
+    {
+      "id": 308,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "How many edges does a connected undirected tree with V vertices always contain?",
+      "options": [
+        "V - 1",
+        "V",
+        "V + 1",
+        "2V - 1"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "MEDIUM",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "A tree is a connected acyclic graph; removing any edge disconnects it, and adding any edge creates a cycle. It always has exactly V - 1 edges."
+    },
+    {
+      "id": 309,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "Which data structure best supports fast prefix lookups like autocomplete suggestions?",
+      "options": [
+        "Circular Queue",
+        "Trie (Prefix Tree)",
+        "Adjacency Matrix",
+        "Doubly Linked List"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "HARD",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "A Trie stores strings character by character along edges from the root, enabling prefix matching in O(L) time where L is the prefix length."
+    },
+    {
+      "id": 310,
+      "categoryId": "DATA_STRUCTURES",
+      "questionText": "What is the minimum element retrieval time in a binary Min-Heap?",
+      "options": [
+        "O(1) to peek, O(log n) to extract",
+        "O(log n) to peek, O(n) to extract",
+        "O(n) to peek, O(1) to extract",
+        "O(1) for both peek and extract"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "MEDIUM",
+      "questionType": "CONCEPTUAL",
+      "marks": 1,
+      "explanation": "The minimum always resides at the root (index 0) for O(1) peek, while extracting it requires sifting the last element down the tree in O(log n)."
+    },
+    {
+      "id": 401,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Who is credited with inventing the World Wide Web in 1989?",
+      "options": [
+        "Alan Turing",
+        "Tim Berners-Lee",
+        "Vint Cerf",
+        "Dennis Ritchie"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Sir Tim Berners-Lee proposed and built the World Wide Web at CERN in 1989, including HTTP, HTML, and the first browser."
+    },
+    {
+      "id": 402,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Which planet in our solar system has the longest day (slowest rotation on its axis)?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Saturn"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "MEDIUM",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Venus takes about 243 Earth days to complete one retrograde rotation, making its sidereal day longer than its orbital year."
+    },
+    {
+      "id": 403,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "What does the HTTP status code 404 indicate?",
+      "options": [
+        "Internal Server Error",
+        "Unauthorized Access",
+        "Resource Not Found",
+        "Too Many Requests"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "HTTP 404 Not Found indicates the server could not locate the requested resource at that URL."
+    },
+    {
+      "id": 404,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Which element has the chemical symbol 'Au'?",
+      "options": [
+        "Silver",
+        "Aluminum",
+        "Gold",
+        "Argon"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Gold's chemical symbol Au comes from the Latin word 'aurum', meaning shining dawn."
+    },
+    {
+      "id": 405,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Who is known as the creator of the Java programming language at Sun Microsystems?",
+      "options": [
+        "Guido van Rossum",
+        "James Gosling",
+        "Bjarne Stroustrup",
+        "Anders Hejlsberg"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "James Gosling led the Green Team at Sun Microsystems and released Java publicly in 1995."
+    },
+    {
+      "id": 406,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Which ocean is the largest and deepest on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Pacific Ocean"
+      ],
+      "correctAnswerIndex": 3,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "The Pacific Ocean covers roughly a third of Earth's surface and contains the Mariana Trench, the deepest known point."
+    },
+    {
+      "id": 407,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "What unit is used to measure electrical resistance?",
+      "options": [
+        "Watt",
+        "Volt",
+        "Ohm",
+        "Ampere"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Electrical resistance is measured in ohms (symbol Ω), named after German physicist Georg Simon Ohm."
+    },
+    {
+      "id": 408,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "In computing, how many bits make up one standard byte?",
+      "options": [
+        "4 bits",
+        "8 bits",
+        "16 bits",
+        "32 bits"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "EASY",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "One standard byte equals 8 bits, allowing 256 (2⁸) distinct binary values."
+    },
+    {
+      "id": 409,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Which international body assigns domain name system (DNS) top-level domains and IP address blocks?",
+      "options": [
+        "ISO",
+        "ICANN",
+        "IEEE",
+        "UNESCO"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "HARD",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "ICANN (Internet Corporation for Assigned Names and Numbers) coordinates the global DNS root and IP address allocations."
+    },
+    {
+      "id": 410,
+      "categoryId": "GENERAL_KNOWLEDGE",
+      "questionText": "Which continent contains the greatest number of sovereign countries?",
+      "options": [
+        "Asia",
+        "Europe",
+        "Africa",
+        "South America"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "MEDIUM",
+      "questionType": "MULTIPLE_CHOICE",
+      "marks": 1,
+      "explanation": "Africa has 54 universally recognized sovereign nations, more than any other continent."
+    }
+  ]
+}
